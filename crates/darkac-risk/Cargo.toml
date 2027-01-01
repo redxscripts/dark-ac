@@ -1,0 +1,11 @@
+[package]
+name = "darkac-risk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+darkac-core.workspace = true
+darkac-rules.workspace = true
+serde.workspace = true
+serde_json.workspace = true

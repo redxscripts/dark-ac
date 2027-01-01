@@ -1,0 +1,16 @@
+[package]
+name = "darkac-scanner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+darkac-core.workspace = true
+darkac-windows.workspace = true
+darkac-forensics.workspace = true
+darkac-rules.workspace = true
+darkac-games.workspace = true
+darkac-risk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true

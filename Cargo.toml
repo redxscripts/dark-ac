@@ -1,0 +1,64 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "src-tauri"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+thiserror = "1"
+tokio = { version = "1", features = ["sync", "time", "rt-multi-thread", "macros"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+notify = "6"
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_System_Threading",
+  "Win32_System_ProcessStatus",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_Security",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_Storage_FileSystem",
+  "Win32_System_SystemInformation",
+  "Win32_System_SystemServices",
+  "Win32_System_EventLog",
+  "Win32_System_IO",
+  "Win32_System_Ioctl",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_Networking_WinSock",
+  "Win32_System_WindowsProgramming",
+  "Win32_System_Kernel",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Services",
+  "Win32_System_Memory",
+  "Win32_System_Diagnostics_Debug",
+] }
+
+darkac-core = { path = "crates/darkac-core" }
+darkac-windows = { path = "crates/darkac-windows" }
+darkac-forensics = { path = "crates/darkac-forensics" }
+darkac-rules = { path = "crates/darkac-rules" }
+darkac-games = { path = "crates/darkac-games" }
+darkac-risk = { path = "crates/darkac-risk" }
+darkac-scanner = { path = "crates/darkac-scanner" }
+darkac-storage = { path = "crates/darkac-storage" }
+darkac-report = { path = "crates/darkac-report" }
+
+[profile.release]
+opt-level = "s"
+# Anti-reversing hardening: whole-program optimisation with a single codegen
+# unit inlines/merges more code, symbols and panic locations are stripped.
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+debug = 0

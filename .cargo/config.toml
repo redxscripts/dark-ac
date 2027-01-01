@@ -1,0 +1,5 @@
+# Link the C runtime statically into the executable so the portable
+# darkac-app.exe has no Visual C++ / UCRT redistributable dependency:
+# every DLL it imports is a base Windows component.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

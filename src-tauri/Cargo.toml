@@ -1,0 +1,36 @@
+[package]
+name = "darkac-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "darkac_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "darkac-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+notify.workspace = true
+windows.workspace = true
+darkac-core.workspace = true
+darkac-windows.workspace = true
+darkac-forensics.workspace = true
+darkac-rules.workspace = true
+darkac-games.workspace = true
+darkac-risk.workspace = true
+darkac-scanner.workspace = true
+darkac-storage.workspace = true
+darkac-report.workspace = true
